@@ -1,0 +1,27 @@
+# Sample repos for testing capability index
+# Format: owner/name (one per line)
+
+# CLI & Terminal
+Textualize/rich
+Textualize/textual
+pallets/click
+tiangolo/typer
+charmbracelet/bubbletea
+
+# AI/ML Applications
+langchain-ai/langchain
+run-llama/llama_index
+microsoft/autogen
+joaomdmoura/crewAI
+ollama/ollama
+
+# Web & Browser
+microsoft/playwright
+puppeteer/puppeteer
+encode/httpx
+tiangolo/fastapi
+
+# Data
+pandas-dev/pandas
+pola-rs/polars
+duckdb/duckdb
