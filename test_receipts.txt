@@ -1,0 +1,82 @@
+================================================================================
+TEST RECEIPTS: Three Indexer Bug Fixes
+Date: Sat Jan 17 18:23:43 PST 2026
+Commit: 1882d4c
+================================================================================
+
+BUG 1: UnicodeEncodeError on Windows
+--------------------------------------
+Test: Search for 'http' (httpx repo has emoji in description)
+Expected: No crash, emoji replaced with '?'
+
+Command: python src/indexer/indexer.py search "http"
+Output:
+Semantic extraction enabled (provider: openai)
+
+encode/httpx (14913 stars)
+  A next generation HTTP client for Python. ?
+  Tech: ['web/http-clients']
+  Vert: ['general']
+
+Result: PASS (no UnicodeEncodeError)
+
+================================================================================
+
+BUG 2: Domain Search Returns No Results
+--------------------------------------
+Test: Search for 'ai-ml' domain
+Expected: Returns repos tagged with ai-ml domains
+
+Command: python src/indexer/indexer.py search "ai-ml"
+Output:
+Semantic extraction enabled (provider: openai)
+
+ollama/ollama (159690 stars)
+  Get up and running with OpenAI gpt-oss, DeepSeek-R1, Gemma 3 and other models.
+  Tech: ['ai-ml/llm-orchestration', 'ai-ml/local-inference']
+  Vert: ['general']
+
+langchain-ai/langchain (124427 stars)
+  ?? The platform for reliable agents.
+  Tech: ['ai-ml', 'ai-ml/agents', 'ai-ml/llm-orchestration', 'ai-ml/rag']
+  Vert: ['general']
+
+microsoft/autogen (53569 stars)
+  A programming framework for agentic AI
+  Tech: ['ai-ml', 'ai-ml/agents']
+  Vert: ['general']
+
+run-llama/llama_index (46394 stars)
+  LlamaIndex is the leading framework for building LLM-powered agents over your data.
+  Tech: ['ai-ml/agents', 'ai-ml/llm-orchestration', 'ai-ml/rag']
+  Vert: ['general']
+
+crewAIInc/crewAI (42792 stars)
+  Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.
+  Tech: ['ai-ml', 'ai-ml/agents']
+  Vert: ['general']
+
+Result: PASS (5 AI/ML repos returned)
+
+================================================================================
+
+BUG 3: Misleading Repo Count
+--------------------------------------
+Test: Batch index with sample_repos.txt (17 repos, 10 comment/blank lines)
+Expected: Shows 'Indexing 17 repos' not 'Indexing 27 repos'
+
+Command: python src/indexer/indexer.py batch data/sample_repos.txt --dry-run
+Output:
+
+=== DRY RUN ESTIMATE ===
+Repos in file: 17
+Provider: anthropic ($0.005/repo)
+Estimated total cost: $0.09
+
+To run for real, remove --dry-run
+
+Result: PASS (shows 17 repos, not 27)
+
+================================================================================
+ALL TESTS PASSED
+================================================================================
