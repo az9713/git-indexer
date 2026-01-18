@@ -1,8 +1,8 @@
-# Capability Index
+# git-indexer
 
 > Discover what software can do, not just what it's called.
 
-Capability Index is a tool that indexes GitHub repositories by their **capabilities** (what they can do) rather than just keywords. It helps developers discover tools they didn't know existed and find opportunities to combine existing tools into new applications.
+git-indexer indexes GitHub repositories by their **capabilities** (what they can do) rather than just keywords. It helps developers discover tools they didn't know existed and find opportunities to combine existing tools into new applications.
 
 ---
 
@@ -10,7 +10,7 @@ Capability Index is a tool that indexes GitHub repositories by their **capabilit
 
 **The Problem:** When you search GitHub, you need to know what to search for. But what if you don't know the right words? A developer who's never heard of "dotfiles" can't search for dotfile managers. A developer who doesn't know "TUI" exists can't discover terminal UI frameworks.
 
-**The Solution:** Capability Index analyzes repositories and extracts:
+**The Solution:** git-indexer analyzes repositories and extracts:
 - **What they do** (capabilities like "renders tables", "scrapes websites")
 - **What domain they belong to** (technical: CLI tools, web frameworks; vertical: finance, health)
 - **What they connect to** (inputs, outputs, integrations)
@@ -30,8 +30,8 @@ This enables discovery by browsing capability space, not by knowing magic keywor
 
 ```bash
 # Option A: Clone with Git
-git clone https://github.com/your-username/capability-index.git
-cd capability-index
+git clone https://github.com/az9713/git-indexer.git
+cd git-indexer
 
 # Option B: Download ZIP and extract
 # Then open terminal/command prompt in the extracted folder
@@ -84,7 +84,7 @@ python src/indexer/indexer.py search "terminal"
 ## Project Structure
 
 ```
-capability-index/
+git-indexer/
 ├── README.md                 # You are here
 ├── CLAUDE.md                 # Instructions for AI assistants
 ├── .env.example              # Template for API keys
