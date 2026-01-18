@@ -292,16 +292,14 @@ class RepoIndexer:
 
     def index_batch(self, repo_list: list[str], skip_semantic: bool = False):
         """Index multiple repos from a list of owner/name strings."""
+        # Filter out comments and blank lines before counting
+        repo_list = [r.strip() for r in repo_list if r.strip() and not r.startswith("#")]
         print(f"Indexing {len(repo_list)} repos...")
 
         success = 0
         failed = []
 
         for repo in repo_list:
-            repo = repo.strip()
-            if not repo or repo.startswith("#"):
-                continue
-
             if "/" not in repo:
                 print(f"Skipping invalid: {repo}")
                 continue
@@ -320,7 +318,7 @@ class RepoIndexer:
             print(f"Failed: {failed}")
 
     def search(self, query: str, limit: int = 10) -> list[dict]:
-        """Simple search by name/description."""
+        """Simple search by name/description and domain tags."""
         results = self.db.execute("""
             SELECT r.full_name, r.description, r.stars, r.language,
                    GROUP_CONCAT(DISTINCT rt.domain_slug) as tech_domains,
@@ -329,10 +327,11 @@ class RepoIndexer:
             LEFT JOIN repo_technical_tags rt ON r.id = rt.repo_id
             LEFT JOIN repo_vertical_tags rv ON r.id = rv.repo_id
             WHERE r.full_name LIKE ? OR r.description LIKE ? OR r.summary LIKE ?
+               OR rt.domain_slug LIKE ? OR rv.domain_slug LIKE ?
             GROUP BY r.id
             ORDER BY r.stars DESC
             LIMIT ?
-        """, (f"%{query}%", f"%{query}%", f"%{query}%", limit)).fetchall()
+        """, (f"%{query}%", f"%{query}%", f"%{query}%", f"%{query}%", f"%{query}%", limit)).fetchall()
 
         return [
             {
@@ -445,7 +444,9 @@ def main():
         results = indexer.search(args.query, args.limit)
         for r in results:
             print(f"\n{r['full_name']} ({r['stars']} stars)")
-            print(f"  {r['description']}")
+            # Encode to ASCII to avoid UnicodeEncodeError on Windows
+            desc = (r['description'] or '').encode('ascii', 'replace').decode('ascii')
+            print(f"  {desc}")
             print(f"  Tech: {r['technical_domains']}")
             print(f"  Vert: {r['vertical_domains']}")
 
